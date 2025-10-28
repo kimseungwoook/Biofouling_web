@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>부착 생물 탐지 Segmentation Viewer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>부착 생물 탐지 Segmentation</h1>
+    <div class="container2">
+      <!-- ✅ 영상 모드 선택 버튼 (비디오 우측 상단 위) -->
+      <div class="top-controls">
+        <button class="img-mode">이미지</button>
+        <button class="video-mode">영상</button>
+      </div>
+  <!-- ✅ 영상 -->
+      <div class="video-container">
+        <video id="preview" controls></video>
+        <!-- ✅ 파일 업로드 & 제어 버튼 -->
+        <div class="controls">
+          <button class="start">시작</button>
+          <button class="stop">정지</button>
+          <button class="analyze">최종분석</button>
+        </div>
+      </div>
+
+  <!-- ✅ Frame Predictions + 파일 업로드 버튼 같은 줄 -->
+      <div class="frame-header">
+        <h2>프레임 예측</h2>
+        <div class="file-upload">
+          <input type="file" id="fileInput">
+        </div>
+        <button class="delete">삭제</button>
+      </div>
+        <!-- ✅ 스크롤 가능한 프레임 리스트 -->
+      <div class="frames">
+        <!-- 프레임 1개 예시 -->
+        <div class="frame">
+          <div class="click-overlay"></div> <!-- 클릭 시 반투명 효과 -->
+          <div class="frame-original-row">
+            <img src="images/frame1.jpg" class="frame-original" alt="원본 프레임">
+          </div>
+          <div class="frame-seg-row">
+            <div class="seg-box">
+              <img src="mseg/frame1_m.png" class="frame-seg" alt="M seg">
+              <div class="frame-label">M seg</div>
+            </div>
+            <div class="seg-box">
+              <img src="sseg/frame1_s.png" class="frame-seg" alt="S seg">
+              <div class="frame-label">S seg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- frame-section -->
+  </div> <!-- container -->
+  <script src="js/main.js"></script>
+</body>
+</html>
